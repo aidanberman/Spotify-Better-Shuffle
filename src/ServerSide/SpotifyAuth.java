@@ -15,7 +15,7 @@ public class SpotifyAuth {
         String url = "https://accounts.spotify.com/api/token";
 
         // connection
-        URL obj = new URL(url);
+        URL obj = URI.create(url).toURL();
         HttpsURLConnection connection = (HttpsURLConnection) obj.openConnection();
         connection.setRequestMethod("POST");
         connection.setRequestProperty("Authorization", "Basic " + auth);

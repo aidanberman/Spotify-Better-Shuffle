@@ -3,7 +3,8 @@ package ServerSide;
 import com.google.gson.Gson;
 
 import java.io.*;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
 public class TFIDFProcessor {
@@ -11,7 +12,7 @@ public class TFIDFProcessor {
     public static void processSongsForTFIDF(String jsonFilePath) throws IOException {
         // Read the JSON file
         Gson gson = new Gson();
-        Reader reader = Files.newBufferedReader(Paths.get(jsonFilePath));
+        Reader reader = Files.newBufferedReader(Path.of(jsonFilePath));
         List<Song> songs = Arrays.asList(gson.fromJson(reader, Song[].class));
 
         // Extract song names
